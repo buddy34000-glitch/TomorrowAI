@@ -363,5 +363,37 @@ footer a { color: var(--yellow); text-decoration: none; }
   });
 </script>
 
+
+<!-- Assistant IA Tomorrow AI -->
+<style>
+#tai-launch { position:fixed; bottom:22px; right:22px; z-index:900; display:flex; align-items:center; gap:10px; border:0; border-radius:32px; padding:16px 22px; background:#FFD84D; color:#0B1F3A; font:700 15px system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 24px #0005; }
+#tai-panel { position:fixed; right:22px; bottom:90px; width:390px; height:min(620px,calc(100dvh - 110px)); z-index:901; background:#fff; border:1px solid #FFD84D; border-radius:18px; overflow:hidden; box-shadow:0 12px 50px #0006; display:flex; flex-direction:column; }
+#tai-panel[hidden],#tai-launch[hidden] { display:none; }
+#tai-bar { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#0B1F3A; color:white; font:600 14px system-ui,sans-serif; }
+#tai-close { border:0; background:transparent; color:white; font-size:26px; cursor:pointer; padding:0 6px; }
+#tai-frame { border:0; width:100%; flex:1; min-height:0; background:white; }
+@media(max-width:480px) { #tai-panel { inset:8px; width:auto; height:auto; } #tai-launch { bottom:16px; right:16px; } }
+</style>
+<button id="tai-launch" type="button" aria-controls="tai-panel" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></svg>Discuter avec notre IA</button>
+<section id="tai-panel" aria-label="Assistant IA Tomorrow AI" hidden>
+  <div id="tai-bar"><span>Assistant Tomorrow AI</span><button id="tai-close" type="button" aria-label="Fermer la conversation">×</button></div>
+  <iframe id="tai-frame" title="Conversation avec l'assistant IA"></iframe>
+</section>
+<script>
+(function(){
+ const launch=document.getElementById('tai-launch');
+ const panel=document.getElementById('tai-panel');
+ const frame=document.getElementById('tai-frame');
+ const close=document.getElementById('tai-close');
+ launch.addEventListener('click',function(){
+   if(!frame.getAttribute('src')) frame.src='chatbot.html';
+   panel.hidden=false; launch.hidden=true; launch.setAttribute('aria-expanded','true'); close.focus();
+ });
+ function hide(){panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus();}
+ close.addEventListener('click',hide);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)hide();});
+})();
+</script>
+
 </body>
 </html>
