@@ -114,6 +114,12 @@ footer a { color: var(--yellow); text-decoration: none; }
   footer { padding: 32px 24px; }
   .popup-box { padding: 28px 20px; }
 }
+ .pack-price { color:var(--yellow); font-size:26px; font-weight:800; margin-top:auto; }
+.pack-price span { display:block; font-size:12px; color:var(--blue-light); font-weight:500; }
+.pack-price small { font-size:13px; font-weight:600; }
+.pack-card { display:flex; flex-direction:column; }
+.custom-offer { grid-column:span 2; }
+@media (max-width:768px) { .custom-offer { grid-column:auto; } }
 </style>
 </head>
 <body>
@@ -134,13 +140,13 @@ footer a { color: var(--yellow); text-decoration: none; }
       <p class="hero-sub">Sans compétence technique — tout est mis en place pour vous.</p>
       <div class="hero-buttons">
         <a href="https://tally.so/r/7RvaNR" target="_blank" class="btn-primary">Voir la démonstration</a>
-        <a href="#packs" class="btn-secondary">Découvrir les packs →</a>
+        <a href="#packs" class="btn-secondary">Découvrir nos solutions →</a>
       </div>
     </div>
     <div class="hero-right">
       <div class="hero-stats">
         <div class="stat-card"><div class="stat-number">2h</div><div class="stat-label">gagnées par jour en moyenne</div></div>
-        <div class="stat-card"><div class="stat-number">48h</div><div class="stat-label">pour tout mettre en place</div></div>
+        <div class="stat-card"><div class="stat-number">7 jours</div><div class="stat-label">délai indicatif de mise en place</div></div>
         <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">votre activité tourne seule</div></div>
       </div>
     </div>
@@ -185,85 +191,97 @@ footer a { color: var(--yellow); text-decoration: none; }
 
 <div class="section-dark" id="packs">
   <div class="inner">
-    <div class="section-label">Mes packs</div>
-    <h2>Les automatisations que je mets en place</h2>
-    <p style="color:var(--blue-light);font-size:16px;margin-bottom:48px;margin-top:-32px;">Des systèmes simples, concrets et immédiatement utiles pour fluidifier votre activité.</p>
+    <div class="section-label">Nos solutions</div>
+    <h2>Des solutions concrètes pour votre entreprise</h2>
+    <p style="color:var(--blue-light);font-size:16px;margin-bottom:48px;margin-top:-32px;">Découvrez nos offres de lancement, adaptées aux PME et aux artisans.</p>
     <div class="packs-grid">
       <div class="pack-card">
-        <div class="pack-icon">📄</div>
-        <div class="pack-name">Pack Vente</div>
-        <div class="pack-desc">Automatisez vos devis, signatures et relances clients sans effort. Zéro prospect oublié.</div>
+        <div class="pack-icon">🌐</div>
+        <div class="pack-name">Création de site Internet</div>
+        <div class="pack-desc">Un site vitrine professionnel, adapté aux mobiles, pour présenter votre activité et recevoir des demandes de contact.</div>
+        <div class="pack-price"><span>À partir de</span> 490 € <small>HT</small></div>
         <div class="pack-tools">
-          <span class="tool-badge">Tally</span>
-          <span class="tool-badge">Make</span>
-          <span class="tool-badge">Airtable</span>
-          <span class="tool-badge">PDFMonkey</span>
-          <span class="tool-badge">Gmail</span>
-        </div>
-      </div>
-      <div class="pack-card">
-        <div class="pack-icon">💰</div>
-        <div class="pack-name">Pack Admin</div>
-        <div class="pack-desc">Gérez automatiquement vos factures, emails, documents et archivages. Zéro saisie manuelle.</div>
-        <div class="pack-tools">
-          <span class="tool-badge">Make</span>
-          <span class="tool-badge">Airtable</span>
-          <span class="tool-badge">PDFMonkey</span>
-          <span class="tool-badge">Gmail</span>
-          <span class="tool-badge">Google Drive</span>
-          <span class="tool-badge">Google Sheets</span>
-        </div>
-      </div>
-      <div class="pack-card featured">
-        <div class="pack-icon">🚀</div>
-        <div class="pack-name">Pack Business IA</div>
-        <div class="pack-desc">Un système intelligent qui connecte tous vos outils et automatise votre activité de A à Z.</div>
-        <div class="pack-tools">
-          <span class="tool-badge">Tally</span>
-          <span class="tool-badge">Make</span>
-          <span class="tool-badge">Airtable</span>
-          <span class="tool-badge">PDFMonkey</span>
-          <span class="tool-badge">Gmail</span>
-          <span class="tool-badge">Google Drive</span>
-          <span class="tool-badge">Calendly</span>
-        </div>
-      </div>
-      <div class="pack-card">
-        <div class="pack-icon">📬</div>
-        <div class="pack-name">Pack Gestion Emails IA</div>
-        <div class="pack-desc">Chaque matin, une IA analyse vos emails, supprime le superflu, résume les messages importants et vous envoie un récapitulatif clair. Fini le tri manuel.</div>
-        <div class="pack-tools">
-          <span class="tool-badge">Make</span>
-          <span class="tool-badge">Gmail</span>
-          <span class="tool-badge">OpenAI</span>
-          <span class="tool-badge">Airtable</span>
-          <span class="tool-badge">Slack</span>
-        </div>
-      </div>
-      <div class="pack-card">
-        <div class="pack-icon">🧑‍💼</div>
-        <div class="pack-name">Pack Recrutement IA</div>
-        <div class="pack-desc">Un candidat dépose son CV via un formulaire — une IA l'analyse, le compare à vos critères et envoie automatiquement un email de sélection ou de refus. Les bons profils reçoivent un lien pour prendre rendez-vous.</div>
-        <div class="pack-tools">
-          <span class="tool-badge">Tally</span>
-          <span class="tool-badge">Make</span>
-          <span class="tool-badge">OpenAI</span>
-          <span class="tool-badge">Airtable</span>
-          <span class="tool-badge">Gmail</span>
-          <span class="tool-badge">Calendly</span>
-          <span class="tool-badge">Slack</span>
+          <span class="tool-badge">Site vitrine</span>
+          <span class="tool-badge">Mobile</span>
+          <span class="tool-badge">Formulaire de contact</span>
         </div>
       </div>
       <div class="pack-card">
         <div class="pack-icon">🎯</div>
-        <div class="pack-name">Pack Sur Mesure</div>
-        <div class="pack-desc">Vous avez un besoin spécifique ? On analyse ensemble vos tâches répétitives et je construis exactement ce qu'il vous faut.</div>
-        <div style="margin-top:16px;">
-          <a href="https://calendly.com/buddy34000/30min" target="_blank" class="btn-primary" style="font-size:14px;padding:12px 24px;">Réserver un appel gratuit</a>
+        <div class="pack-name">Prospection intelligente</div>
+        <div class="pack-desc">Identifiez des prospects selon votre secteur et votre zone géographique. Centralisez les contacts, évaluez leur pertinence et préparez des messages personnalisés.</div>
+        <div class="pack-price"><span>À partir de</span> 490 € <small>HT</small></div>
+        <div class="pack-tools">
+          <span class="tool-badge">Recherche de prospects</span>
+          <span class="tool-badge">Qualification</span>
+          <span class="tool-badge">Messages personnalisés</span>
         </div>
       </div>
+      <div class="pack-card">
+        <div class="pack-icon">📊</div>
+        <div class="pack-name">Analyste IA</div>
+        <div class="pack-desc">Interrogez vos données professionnelles en langage naturel. Obtenez des synthèses, des indicateurs et des pistes d’action à partir des sources connectées.</div>
+        <div class="pack-price"><span>À partir de</span> 590 € <small>HT</small></div>
+        <div class="pack-tools">
+          <span class="tool-badge">Analyse</span>
+          <span class="tool-badge">Synthèses</span>
+          <span class="tool-badge">Plan d’action</span>
+        </div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-icon">🤝</div>
+        <div class="pack-name">Assistant commercial IA</div>
+        <div class="pack-desc">Identifiez les demandes commerciales reçues par e-mail, centralisez les échanges et retrouvez l’historique de vos prospects et clients.</div>
+        <div class="pack-price"><span>À partir de</span> 690 € <small>HT</small></div>
+        <div class="pack-tools">
+          <span class="tool-badge">Suivi commercial</span>
+          <span class="tool-badge">CRM</span>
+          <span class="tool-badge">Historique</span>
+        </div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-icon">💬</div>
+        <div class="pack-name">Réceptionniste IA &amp; Chatbot</div>
+        <div class="pack-desc">Répondez aux questions de vos visiteurs, qualifiez leurs demandes et proposez des rendez-vous selon les disponibilités de votre agenda.</div>
+        <div class="pack-price"><span>À partir de</span> 790 € <small>HT</small></div>
+        <div class="pack-tools">
+          <span class="tool-badge">Chatbot web</span>
+          <span class="tool-badge">Google Agenda</span>
+          <span class="tool-badge">Suivi des demandes</span>
+        </div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-icon">📬</div>
+        <div class="pack-name">Gestion intelligente des e-mails</div>
+        <div class="pack-desc">Triez vos e-mails, identifiez les urgences, résumez les messages et extrayez les données de vos factures PDF. Classez vos pièces jointes automatiquement.</div>
+        <div class="pack-price"><span>À partir de</span> 990 € <small>HT</small></div>
+        <div class="pack-tools">
+          <span class="tool-badge">Tri intelligent</span>
+          <span class="tool-badge">Extraction PDF</span>
+          <span class="tool-badge">Archivage</span>
+        </div>
+      </div>
+      <div class="pack-card">
+        <div class="pack-icon">📄</div>
+        <div class="pack-name">Devis Vocal Express</div>
+        <div class="pack-desc">Dictez vos prestations depuis votre téléphone. Générez un devis PDF à partir de votre catalogue de prix, vérifiez-le puis déclenchez son envoi au client.</div>
+        <div class="pack-price"><span>À partir de</span> 990 € <small>HT</small></div>
+        <div class="pack-tools">
+          <span class="tool-badge">Dictée vocale</span>
+          <span class="tool-badge">Devis PDF</span>
+          <span class="tool-badge">Validation et envoi</span>
+        </div>
+      </div>
+      <div class="pack-card custom-offer">
+        <div class="pack-icon">⚙️</div>
+        <div class="pack-name">Automatisation sur mesure</div>
+        <div class="pack-desc">Un besoin spécifique ? Nous étudions vos processus et vos outils pour concevoir une solution adaptée à votre entreprise.</div>
+        <div class="pack-price">Sur devis</div>
+        <div style="margin-top:16px;"><a href="https://calendly.com/buddy34000/30min" target="_blank" class="btn-primary" style="font-size:14px;padding:12px 24px;">Réserver un appel gratuit</a></div>
+      </div>
     </div>
-    <div style="text-align:center;margin-top:48px;">
+    <p style="color:var(--blue-light);font-size:14px;text-align:center;margin-top:24px;">Tarifs de lancement indicatifs pour la mise en place. Le prix final dépend du périmètre et des outils utilisés. Abonnements logiciels, consommation et maintenance éventuelle non inclus.</p>
+    <div style="text-align:center;margin-top:32px;">
       <a href="https://tally.so/r/7RvaNR" target="_blank" class="btn-primary" style="font-size:16px;padding:18px 40px;">Demander un devis gratuit</a>
     </div>
   </div>
