@@ -1,15 +1,6 @@
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open('tomorrow-ai-v1').then(cache => {
-      return cache.addAll(['/']);
-    })
-  );
-});
-
-self.addEventListener('fetch', e => {
-  e.respondWith(
-    caches.match(e.request).then(response => {
-      return response || fetch(e.request);
-    })
-  );
-});
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for (const key of await caches.keys()) if (key.startsWith('tomorrow-ai-')) await caches.delete(key);
+  await self.clients.claim();
+  await self.registration.unregister();
+})()));
