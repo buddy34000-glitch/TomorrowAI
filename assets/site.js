@@ -21,3 +21,125 @@ const examples={
 const demo=document.querySelector('#demo-content'),run=document.querySelector('#demo-run');
 if(demo&&run){let key='emails',finished=false;const tabs=[...document.querySelectorAll('.demo-tab')];const runIcon=run.querySelector('svg').outerHTML;const render=()=>{const d=examples[key];demo.innerHTML='<div class="demo-input"><small>Exemple d’entrée</small><p>'+d.input+'</p></div><div class="demo-flow">'+d.steps.map((s,i)=>'<div class="demo-step'+(finished?' done':'')+'"><span>'+(finished?'✓':i+1)+'</span><span>'+s+'</span></div>').join('')+'</div>'+(finished?'<div class="demo-result"><small>Résultat illustratif</small><strong>'+d.title+'</strong><dl>'+d.rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl></div>':'');run.innerHTML=(finished?'Rejouer l’exemple':'Lancer l’exemple')+' '+runIcon};
 tabs.forEach(t=>t.addEventListener('click',()=>{key=t.dataset.demo;finished=false;tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===t)));render()}));run.addEventListener('click',()=>{finished=true;render()});render()}
+
+/* Optional audience analytics. Consent is local; no PostHog script is requested before acceptance. */
+(() => {
+  const consentKey = 'tomorrowai.analytics-consent.v1';
+  const maxAge = 180 * 24 * 60 * 60 * 1000;
+  let consent = null;
+  let started = false;
+  let ready = false;
+  let pageviewSent = false;
+  const readChoice = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(consentKey));
+      if (value && ['yes', 'no'].includes(value.choice) && Number.isFinite(value.at) &&
+          value.at <= Date.now() && Date.now() - value.at < maxAge) return value.choice;
+    } catch { /* Storage may be unavailable; ask again on subsequent pages. */ }
+    return null;
+  };
+  consent = readChoice();
+
+  const banner = document.createElement('section');
+  banner.className = 'analytics-consent ph-no-capture';
+  banner.id = 'analytics-consent';
+  banner.setAttribute('aria-label', 'Préférences de mesure d’audience');
+  banner.innerHTML = '<div class="container analytics-consent-inner"><div><strong>Mesure d’audience facultative</strong><p>Avec votre accord, PostHog mesure les visites et les clics pour améliorer le site. Aucun enregistrement de session. Vous pouvez refuser ou modifier votre choix à tout moment. <a href="confidentialite.html">En savoir plus</a>.</p></div><div class="analytics-consent-actions"><button type="button" class="btn small analytics-choice" data-choice="no">Refuser</button><button type="button" class="btn small analytics-choice" data-choice="yes">Accepter</button></div></div>';
+  banner.hidden = consent !== null;
+  const main = document.querySelector('main');
+  if (main) main.before(banner); else document.body.prepend(banner);
+  const preferences = document.createElement('button');
+  preferences.type = 'button';
+  preferences.className = 'analytics-preferences ph-no-capture';
+  preferences.textContent = 'Préférences cookies';
+  preferences.setAttribute('aria-controls', banner.id);
+  preferences.setAttribute('aria-expanded', String(!banner.hidden));
+  const footer = document.querySelector('.footer-bottom > div');
+  (footer || document.body).append(preferences);
+
+  function showPreferences(show) {
+    banner.hidden = !show;
+    preferences.setAttribute('aria-expanded', String(show));
+    if (show) banner.querySelector('button').focus();
+  }
+
+  function enableCapture(sdk) {
+    sdk.opt_in_capturing();
+    if (!pageviewSent) {
+      pageviewSent = true;
+      sdk.capture('$pageview');
+    }
+  }
+
+  function startAnalytics() {
+    if (started || consent !== 'yes') return;
+    started = true;
+    try {
+      // Official PostHog HTML loader, intentionally invoked only after consent.
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      window.posthog.init("phc_vHfFiVkWgR3wBErriHgVNFViArjhC8p3EnEgdzGXAzwh", {
+        api_host: 'https://eu.i.posthog.com',
+        defaults: '2026-08-30',
+        opt_out_capturing_by_default: true,
+        person_profiles: 'never',
+        capture_pageview: false,
+        capture_pageleave: true,
+        disable_session_recording: true,
+        disable_surveys: true,
+        capture_exceptions: false,
+        enable_heatmaps: false,
+        mask_all_text: true,
+        mask_all_element_attributes: true,
+        autocapture: {
+          dom_event_allowlist: ['click'],
+          element_allowlist: ['a', 'button'],
+          css_selector_allowlist: ['.btn', '.nav a', '.text-link', '.chat-launcher', '.open-chat', '.demo-tab']
+        },
+        before_send: event => consent === 'yes' ? event : null,
+        loaded: sdk => {
+          ready = true;
+          if (consent !== 'yes') { sdk.opt_out_capturing(); return; }
+          enableCapture(sdk);
+        }
+      });
+    } catch { /* Analytics must never interrupt the site. */ }
+  }
+
+  function applyChoice(choice, save) {
+    consent = choice;
+    if (save) {
+      try { localStorage.setItem(consentKey, JSON.stringify({ choice, at: Date.now() })); } catch {}
+    }
+    if (choice === 'yes') {
+      if (ready) {
+        try { enableCapture(window.posthog); } catch {}
+      } else startAnalytics();
+    } else if (started) {
+      try { window.posthog.opt_out_capturing(); } catch {}
+    }
+  }
+
+  banner.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => {
+    applyChoice(button.dataset.choice, true);
+    showPreferences(false);
+  }));
+  preferences.addEventListener('click', () => showPreferences(banner.hidden));
+  window.addEventListener('storage', event => {
+    if (event.key !== consentKey && event.key !== null) return;
+    applyChoice(readChoice(), false);
+    showPreferences(consent === null);
+  });
+
+  // Fixed event names only; never collect form values, URLs of external links or chat messages.
+  document.addEventListener('click', event => {
+    if (consent !== 'yes' || !ready || !(event.target instanceof Element)) return;
+    const target = event.target.closest('a,button');
+    if (!target || target.closest('.ph-no-capture')) return;
+    let name;
+    if (target.matches('a[href^="https://tally.so/"]')) name = 'quote_link_clicked';
+    else if (target.matches('a[href^="https://calendly.com/"]')) name = 'booking_link_clicked';
+    else if (target.matches('.open-chat') || (target.matches('.chat-launcher') && target.getAttribute('aria-expanded') === 'true')) name = 'chat_opened';
+    if (name) { try { window.posthog.capture(name); } catch {} }
+  });
+  if (consent === 'yes') startAnalytics();
+})();
